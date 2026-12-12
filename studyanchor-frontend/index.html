@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyAnchor AI</title>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div>
+<header>
+  <div class="logo"><span class="anchor">⚓</span> StudyAnchor <b>AI</b></div>
+  <div class="right">
+    <select id="lang"><option>English</option><option>Hindi</option><option>Spanish</option><option>French</option><option>German</option></select>
+    <span id="who" class="pill" hidden></span><button id="out" class="ghost" hidden>Switch</button>
+  </div>
+</header>
+<main>
+<section id="login" class="glass hero">
+  <h1>Your notes, turned into a <em>tutor</em>.</h1>
+  <p class="sub">Learn only from your own material. Get quizzed, marked with quotes, and see exactly where you’re weak.</p>
+  <div class="grid2">
+    <input id="ln" placeholder="Full name"><input id="lc" placeholder="Class / course">
+    <input id="le" placeholder="Gmail address" type="email"><input id="lp" placeholder="Contact number" type="tel">
+  </div>
+  <button id="lg" class="big">Start learning →</button>
+  <button id="demo" class="ghost">Quick demo fill</button>
+</section>
+
+<div id="app" hidden>
+  <nav class="tabs">
+    <button data-t="learn" class="on">📚 Learn</button><button data-t="weak">🎯 Weak topics</button>
+    <button data-t="doubt">💬 Doubts</button><button data-t="att">📸 Attendance</button><button data-t="teach">🧑‍🏫 Teacher</button>
+  </nav>
+
+  <section id="t-learn" class="tab">
+    <div class="glass"><h2>1 · Add your material</h2>
+      <textarea id="mat" placeholder="Paste notes here, or upload a PDF / text file"></textarea>
+      <div class="row"><input type="file" id="file" accept=".pdf,.txt,.md"><button id="build">✨ Build topics</button><button id="delmat" class="ghost" hidden>🗑 Delete my material</button></div>
+      <div id="topics" class="chips"></div>
+    </div>
+    <div class="glass" id="practice" hidden><h2>2 · Tutor</h2>
+      <div class="row"><button id="nq">New question</button><button id="wq" class="ghost">Practise my weak topics</button></div>
+      <div id="qa"></div>
+    </div>
+    <div class="glass" id="askbox" hidden><h2>3 · Ask your material</h2>
+      <div class="row"><input id="aq" placeholder="Ask anything…"><button id="ab">Ask</button></div><div id="aa"></div>
+    </div>
+  </section>
+
+  <section id="t-weak" class="tab" hidden><div class="glass"><h2>Your weak topics</h2><div id="wk" class="mut">Build topics first.</div></div></section>
+
+  <section id="t-doubt" class="tab" hidden><div class="glass"><h2>Doubt chatbot</h2>
+    <div id="chat" class="chat"><div class="bub bot">Hi! Ask me any doubt. I’ll use your material when it helps.</div></div>
+    <div class="row"><input id="ci" placeholder="Type your doubt…"><button id="cs">Send</button></div></div></section>
+
+  <section id="t-att" class="tab" hidden><div class="glass"><h2>Attendance</h2>
+    <div id="astat" class="streak"></div>
+    <video id="cam" playsinline muted hidden></video>
+    <div class="row"><button id="camon">Open camera</button><button id="scan" hidden>✨ Verify face &amp; mark present</button><button id="manual" class="ghost">Mark without camera</button></div>
+    <div class="mut">The photo is checked once and never stored.</div></div></section>
+
+  <section id="t-teach" class="tab" hidden><div class="glass"><h2>Teacher dashboard</h2>
+    <div class="row"><input id="tk" type="password" placeholder="Teacher key"><button id="tgo">Open</button><a id="csv" class="ghost btn" hidden>Download CSV</a></div>
+    <div class="scroll"><table id="tt"></table></div></div></section>
+</div>
+</main>
+<div id="toast"></div>
+<script src="js/config.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
